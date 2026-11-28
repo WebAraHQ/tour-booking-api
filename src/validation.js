@@ -1,4 +1,19 @@
 const PHONE_PATTERN = /^09\d{9}$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Returns whether a value is a real ISO calendar date in YYYY-MM-DD format. */
+export function isValidIsoDate(value) {
+  if (typeof value !== 'string' || !DATE_PATTERN.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+/** Returns validation errors for a departure search date. */
+export function validateDepartureDate(value) {
+  if (value === null) return ['date is required in YYYY-MM-DD format'];
+  if (!isValidIsoDate(value)) return ['date must be a valid date in YYYY-MM-DD format'];
+  return [];
+}
 
 /** Returns a list of error messages for a booking request body. */
 export function validateBooking(body) {

@@ -14,7 +14,7 @@ Built with **Node.js** and the built-in `node:http` module — **zero runtime de
 - Cancellation that returns seats to the departure
 - Request validation, including Iranian mobile number format
 - Consistent JSON errors (`400`, `404`, `409`, `500`)
-- 13 automated tests covering business rules and HTTP endpoints
+- 16 automated tests covering business rules and HTTP endpoints
 
 ## Endpoints
 
@@ -23,6 +23,7 @@ Built with **Node.js** and the built-in `node:http` module — **zero runtime de
 | `GET` | `/health` | Health check |
 | `GET` | `/api/tours?category=&maxPrice=` | List tours |
 | `GET` | `/api/tours/:id` | Tour details with upcoming departures |
+| `GET` | `/api/departures?date=YYYY-MM-DD` | Search upcoming departures by exact date, including seat availability |
 | `POST` | `/api/bookings` | Create a booking |
 | `GET` | `/api/bookings/:id` | Get a booking |
 | `POST` | `/api/bookings/:id/cancel` | Cancel a booking |
@@ -33,6 +34,31 @@ Built with **Node.js** and the built-in `node:http` module — **zero runtime de
 curl -X POST http://localhost:3000/api/bookings \
   -H "Content-Type: application/json" \
   -d '{"departureId": 1, "customerName": "Sara", "phone": "09121234567", "travelers": 2}'
+```
+
+### Search departures by date
+
+Use an ISO date (`YYYY-MM-DD`). The endpoint returns matching upcoming departures with their tour details, price, remaining seats and sold-out status. Missing or invalid dates return `400`.
+
+```bash
+curl "http://localhost:3000/api/departures?date=2026-12-28"
+```
+
+```json
+[
+  {
+    "departureId": 5,
+    "tourId": "istanbul-4d",
+    "tourTitle": "Istanbul 4 Days",
+    "category": "international",
+    "date": "2026-12-28",
+    "price": 42000000,
+    "capacity": 30,
+    "bookedSeats": 0,
+    "seatsLeft": 30,
+    "soldOut": false
+  }
+]
 ```
 
 ```json

@@ -1,11 +1,17 @@
 import { createServer } from 'node:http';
 import { BookingError } from './store.js';
-import { validateBooking } from './validation.js';
+import { validateBooking, validateDepartureDate } from './validation.js';
 
 /** Small router built on node:http — no framework required. */
 export function createApp(store) {
   const routes = [
     ['GET', /^\/health$/, () => [200, { status: 'ok' }]],
+    ['GET', /^\/api\/departures$/, (_, query) => {
+      const date = query.get('date');
+      const errors = validateDepartureDate(date);
+      if (errors.length) return [400, { errors }];
+      return [200, store.searchDeparturesByDate(date)];
+    }],
     ['GET', /^\/api\/tours$/, (_, query) => [200, store.listTours({
       category: query.get('category') ?? undefined,
       maxPrice: query.has('maxPrice') ? Number(query.get('maxPrice')) : undefined,

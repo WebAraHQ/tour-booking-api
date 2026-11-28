@@ -37,6 +37,27 @@ test('GET /api/tours/:id returns 404 for unknown tour', async () => {
   assert.equal(res.status, 404);
 });
 
+test('GET /api/departures filters by exact future date', async () => {
+  const target = new Date();
+  target.setDate(target.getDate() + 30);
+  const date = target.toISOString().slice(0, 10);
+  const departures = await (await fetch(`${baseUrl}/api/departures?date=${date}`)).json();
+
+  assert.equal(departures.length, 1);
+  assert.equal(departures[0].date, date);
+  assert.equal(departures[0].tourId, 'istanbul-4d');
+  assert.equal(departures[0].seatsLeft, 30);
+});
+
+test('GET /api/departures rejects missing or impossible dates', async () => {
+  const missing = await fetch(`${baseUrl}/api/departures`);
+  const impossible = await fetch(`${baseUrl}/api/departures?date=2026-02-30`);
+
+  assert.equal(missing.status, 400);
+  assert.equal(impossible.status, 400);
+  assert.ok((await impossible.json()).errors.length > 0);
+});
+
 test('booking flow: create, fetch, cancel', async () => {
   const created = await post('/api/bookings', {
     departureId: 1, customerName: 'Reza', phone: '09351234567', travelers: 2,

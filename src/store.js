@@ -42,6 +42,28 @@ export class TourStore {
       .map((departure) => this.#withAvailability(departure));
   }
 
+  searchDeparturesByDate(date, today = new Date().toISOString().slice(0, 10)) {
+    return [...this.#departures.values()]
+      .filter((departure) => departure.date === date && departure.date >= today)
+      .map((departure) => {
+        const tour = this.#tours.get(departure.tourId);
+        if (!tour) return null;
+        return {
+          departureId: departure.id,
+          tourId: tour.id,
+          tourTitle: tour.title,
+          category: tour.category,
+          date: departure.date,
+          price: tour.price,
+          capacity: departure.capacity,
+          bookedSeats: departure.bookedSeats,
+          ...this.#withAvailability(departure),
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.tourTitle.localeCompare(b.tourTitle) || a.departureId - b.departureId);
+  }
+
   createBooking({ departureId, customerName, phone, travelers }) {
     const departure = this.#departures.get(departureId);
     if (!departure) throw new BookingError('Departure not found', 404);

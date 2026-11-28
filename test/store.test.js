@@ -29,6 +29,15 @@ test('past departures are hidden', () => {
   assert.deepEqual(tour.departures.map((d) => d.id), [1]);
 });
 
+test('searches future departures for an exact date with availability', () => {
+  const departures = makeStore().searchDeparturesByDate('2999-01-10');
+  assert.equal(departures.length, 1);
+  assert.equal(departures[0].departureId, 1);
+  assert.equal(departures[0].tourTitle, 'North Trip');
+  assert.equal(departures[0].seatsLeft, 3);
+  assert.equal(departures[0].soldOut, false);
+});
+
 test('booking reserves seats and calculates price', () => {
   const store = makeStore();
   const result = store.createBooking(booking());
