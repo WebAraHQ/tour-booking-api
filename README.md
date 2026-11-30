@@ -83,6 +83,15 @@ npm start
 
 The server starts on port `3000` (set `PORT` to change it) with sample tours.
 
+### Run with Docker
+
+```bash
+docker build -t tour-booking-api .
+docker run --rm -p 3000:3000 tour-booking-api
+```
+
+The container runs as the non-root `node` user and serves the health check at `http://localhost:3000/health`.
+
 ## Running Tests
 
 ```bash
