@@ -36,7 +36,7 @@ curl -X POST http://localhost:3000/api/bookings \
   -d '{"departureId": 1, "customerName": "Sara", "phone": "09121234567", "travelers": 2}'
 ```
 
-### Search departures by date
+3# Search departures by date
 
 Use an ISO date (`YYYY-MM-DD`). The endpoint returns matching upcoming departures with their tour details, price, remaining seats and sold-out status. Missing or invalid dates return `400`.
 
@@ -71,34 +71,69 @@ curl "http://localhost:3000/api/departures?date=2026-12-28"
 }
 ```
 
-## Getting Started
+## Run Locally
 
-Requires Node.js 20 or newer.
+Requires Node.js 20 or newer. The project uses only Node.js built-ins, so no `npm install` step is needed.
 
 ```bash
 git clone https://github.com/WebAraHQ/tour-booking-api.git
 cd tour-booking-api
-npm start
+nmp start
 ```
 
-The server starts on port `3000` (set `PORT` to change it) with sample tours.
+The API listens on port `3000` by default. To choose another port, set `PORT` before starting it:
 
-### Run with Docker
+```powershell
+# Windows PowerShell
+$env:PORT = "3100"
+nmp start
+```
+
+```bash
+# Linux
+PORT=3100 npm start
+```
+
+Check `http://localhost:3000/health` (or the port you selected). The seeded demo catalog includes `north-weekend`, `hamedan-heritage`, `desert-camp`, and `istanbul-4d`. Departures are created relative to the server's start date (3, 7, 10, 21, and 30 days ahead); departure `3` starts fully booked. For example, inspect the Northern Iran Weekend tour and its current sample departure dates with:
+
+```bash
+curl http://localhost:3000/api/tours/north-weekend
+```
+
+Copy an upcoming departure's `date` from that response to search by exact date:
+
+```bash
+curl "http://localhost:3000/api/departures?date=YYYY-MM-DD"
+```
+
+Create a sample booking against departure `1`:
+
+```bash
+curl -X POST http://localhost:3000/api/bookings \
+  -H "Content-Type: application/json" \
+  -d '{"departureId":1,"customerName":"Sample Customer","phone":"09120000000","travelers":2}'
+```
+
+The API returns the booking with a generated ID and total price. Tours, departures, seat counts and bookings are held in memory: restarting the server restores the seed data and clears demo bookings. This sample setup is for local demonstration, not production persistence.
+
+3## Run with Docker
 
 ```bash
 docker build -t tour-booking-api .
-docker run --rm -p 3000:3000 tour-booking-api
+docker run --rm -p 3000:3000 -e PORT=3000 tour-booking-api
 ```
 
-The container runs as the non-root `node` user and serves the health check at `http://localhost:3000/health`.
+The container runs as the non-root `node` user. It exposes port `3000` and serves the health check at `http://localhost:3000/health`. To expose it on host port `3100`, keep the container port at `3000` and use `-p 3100:3000`.
 
 ## Running Tests
+
 
 ```bash
 npm test
 ```
 
 ## Project Structure
+
 
 ```
 src/
