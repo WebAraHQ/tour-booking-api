@@ -28,6 +28,24 @@ Built with **Node.js** and the built-in `node:http` module — **zero runtime de
 | `GET` | `/api/bookings/:id` | Get a booking |
 | `POST` | `/api/bookings/:id/cancel` | Cancel a booking |
 
+## Booking and Cancellation Flow
+
+```mermaid
+flowchart TD
+    A[GET /api/tours] --> B[GET /api/tours/:id]
+    B --> C[Choose an upcoming departure]
+    C --> D[POST /api/bookings]
+    D --> E{Booking request valid?}
+    E -->|No| F[Return 400 validation errors]
+    E -->|Yes| G{Departure exists?}
+    G -->|No| H[Return 404]
+    G -->|Yes| I{Enough seats available?}
+    I -->|No| J[Return 409 conflict]
+    I -->|Yes| K[Create confirmed booking and reserve seats]
+    K --> L[POST /api/bookings/:id/cancel]
+    L --> M[Mark booking cancelled and restore seats]
+```
+
 ### Create a booking
 
 ```bash
