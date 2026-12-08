@@ -54,7 +54,7 @@ curl -X POST http://localhost:3000/api/bookings \
   -d '{"departureId": 1, "customerName": "Sara", "phone": "09121234567", "travelers": 2}'
 ```
 
-3# Search departures by date
+## Search departures by date
 
 Use an ISO date (`YYYY-MM-DD`). The endpoint returns matching upcoming departures with their tour details, price, remaining seats and sold-out status. Missing or invalid dates return `400`.
 
@@ -89,6 +89,10 @@ curl "http://localhost:3000/api/departures?date=2026-12-28"
 }
 ```
 
+## Local walkthrough
+
+Follow the [local API walkthrough](docs/local-walkthrough.md) to check health, list the seeded tours, and search for a departure.
+
 ## Run Locally
 
 Requires Node.js 20 or newer. The project uses only Node.js built-ins, so no `npm install` step is needed.
@@ -96,7 +100,7 @@ Requires Node.js 20 or newer. The project uses only Node.js built-ins, so no `np
 ```bash
 git clone https://github.com/WebAraHQ/tour-booking-api.git
 cd tour-booking-api
-nmp start
+npm start
 ```
 
 The API listens on port `3000` by default. To choose another port, set `PORT` before starting it:
@@ -104,7 +108,7 @@ The API listens on port `3000` by default. To choose another port, set `PORT` be
 ```powershell
 # Windows PowerShell
 $env:PORT = "3100"
-nmp start
+npm start
 ```
 
 ```bash
@@ -134,7 +138,7 @@ curl -X POST http://localhost:3000/api/bookings \
 
 The API returns the booking with a generated ID and total price. Tours, departures, seat counts and bookings are held in memory: restarting the server restores the seed data and clears demo bookings. This sample setup is for local demonstration, not production persistence.
 
-3## Run with Docker
+## Run with Docker
 
 ```bash
 docker build -t tour-booking-api .
