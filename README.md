@@ -51,7 +51,7 @@ flowchart TD
 ```bash
 curl -X POST http://localhost:3000/api/bookings \
   -H "Content-Type: application/json" \
-  -d '{"departureId": 1, "customerName": "Sara", "phone": "09121234567", "travelers": 2}'
+  -d '{"departureId": 1, "customerName": "Demo Customer", "phone": "09000000000", "travelers": 2}'
 ```
 
 ## Search departures by date
@@ -93,6 +93,17 @@ curl "http://localhost:3000/api/departures?date=2026-12-28"
 
 Follow the [local API walkthrough](docs/local-walkthrough.md) to check health, list the seeded tours, and search for a departure.
 
+## Sample data and deployment status
+
+The tours and departures in `src/seed.js` are fictional demo data, not live inventory or production prices. The API keeps tours, departures, and bookings in memory; it has no production database. Restarting the process reloads the sample catalog and removes demo bookings.
+
+- Deployment status: not deployed.
+- Release date/time: not scheduled.
+- Local demo URL after starting the server: `http://localhost:3000`.
+- Production deployment URL: none.
+
+The booking examples below use fictional customer details and are for local demonstration only.
+
 ## Run Locally
 
 Requires Node.js 20 or newer. The project uses only Node.js built-ins, so no `npm install` step is needed.
@@ -133,7 +144,7 @@ Create a sample booking against departure `1`:
 ```bash
 curl -X POST http://localhost:3000/api/bookings \
   -H "Content-Type: application/json" \
-  -d '{"departureId":1,"customerName":"Sample Customer","phone":"09120000000","travelers":2}'
+  -d '{"departureId":1,"customerName":"Demo Customer","phone":"09000000000","travelers":2}'
 ```
 
 The API returns the booking with a generated ID and total price. Tours, departures, seat counts and bookings are held in memory: restarting the server restores the seed data and clears demo bookings. This sample setup is for local demonstration, not production persistence.
