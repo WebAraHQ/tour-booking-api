@@ -57,7 +57,41 @@ $departures = Invoke-RestMethod "http://localhost:3000/api/departures?date=$date
 $departures | ConvertTo-Json -Depth 4
 ```
 
-Example response captured on 2026-12-08. The date changes when the sample server is started on another day:
+The first request returns the tour and its actual upcoming departures from `src/seed.js`. The departure search uses the first date from that response, so the dates stay correct when the server starts on another day.
+
+For example, with the sample server started on 2026-12-12, `GET /api/tours/north-weekend` returns:
+
+```json
+{
+  "id": "north-weekend",
+  "title": "Northern Iran Weekend",
+  "category": "domestic",
+  "nights": 2,
+  "price": 9000000,
+  "departures": [
+    {
+      "id": 1,
+      "tourId": "north-weekend",
+      "date": "2026-12-19",
+      "capacity": 40,
+      "bookedSeats": 0,
+      "seatsLeft": 40,
+      "soldOut": false
+    },
+    {
+      "id": 2,
+      "tourId": "north-weekend",
+      "date": "2027-01-02",
+      "capacity": 40,
+      "bookedSeats": 0,
+      "seatsLeft": 40,
+      "soldOut": false
+    }
+  ]
+}
+```
+
+Using the first date from that response, `GET /api/departures?date=2026-12-19` returns:
 
 ```json
 [
@@ -66,7 +100,7 @@ Example response captured on 2026-12-08. The date changes when the sample server
     "tourId": "north-weekend",
     "tourTitle": "Northern Iran Weekend",
     "category": "domestic",
-    "date": "2026-12-15",
+    "date": "2026-12-19",
     "price": 9000000,
     "capacity": 40,
     "bookedSeats": 0,
@@ -77,5 +111,5 @@ Example response captured on 2026-12-08. The date changes when the sample server
 ]
 ```
 
-The response includes the tour, date, price, capacity, booked seats, remaining seats, and sold-out status. These are sample values held in memory; restarting the server reloads the seed data.
+These example responses were captured from the API using the shipped seed data. The dates change with the server's start date; the tour, capacity, price, and availability come from `src/seed.js`. All values are fictional demo data held in memory.
 
