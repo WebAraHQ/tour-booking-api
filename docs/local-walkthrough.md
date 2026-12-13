@@ -113,3 +113,55 @@ Using the first date from that response, `GET /api/departures?date=2026-12-19` r
 
 These example responses were captured from the API using the shipped seed data. The dates change with the server's start date; the tour, capacity, price, and availability come from `src/seed.js`. All values are fictional demo data held in memory.
 
+## Create and cancel a seeded booking
+
+Departure `1` is the next Northern Iran Weekend departure in the seed data. It starts with 40 available seats. Create a fictional booking for two travelers:
+
+```powershell
+curl.exe -sS -X POST "http://localhost:3000/api/bookings" `
+  -H "Content-Type: application/json" `
+  -d '{"departureId":1,"customerName":"Demo Customer","phone":"09000000000","travelers":2}'
+```
+
+Example response captured with the sample server started on 2026-12-13:
+
+```json
+{
+  "id": 1001,
+  "departureId": 1,
+  "tourTitle": "Northern Iran Weekend",
+  "date": "2026-12-20",
+  "customerName": "Demo Customer",
+  "phone": "09000000000",
+  "travelers": 2,
+  "totalPrice": 18000000,
+  "status": "confirmed",
+  "createdAt": "2026-12-13T14:41:29.004Z"
+}
+```
+
+The booking ID and creation time are generated. Use the `id` returned by your request when cancelling; in this fresh demo process, the first booking ID is `1001`:
+
+```powershell
+curl.exe -sS -X POST "http://localhost:3000/api/bookings/1001/cancel"
+```
+
+The cancellation response contains the same booking with `status` changed to `cancelled`:
+
+```json
+{
+  "id": 1001,
+  "departureId": 1,
+  "tourTitle": "Northern Iran Weekend",
+  "date": "2026-12-20",
+  "customerName": "Demo Customer",
+  "phone": "09000000000",
+  "travelers": 2,
+  "totalPrice": 18000000,
+  "status": "cancelled",
+  "createdAt": "2026-12-13T14:41:29.004Z"
+}
+```
+
+The date is based on the server start date, and `createdAt` is the actual time of the request. Cancellation returns the two seats to the departure. Restarting the server clears this in-memory demo booking.
+
