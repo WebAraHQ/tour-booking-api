@@ -151,6 +151,8 @@ The API returns the booking with a generated ID and total price. Tours, departur
 
 ## Run with Docker
 
+See the [deployment guide](docs/deployment.md) for environment settings, container ports, and the health check.
+
 ```bash
 docker build -t tour-booking-api .
 docker run --rm -p 3000:3000 -e PORT=3000 tour-booking-api
