@@ -151,14 +151,24 @@ The API returns the booking with a generated ID and total price. Tours, departur
 
 ## Run with Docker
 
-See the [deployment guide](docs/deployment.md) for environment settings, container ports, and the health check.
+The following commands build the image, start the seeded sample API, check the container health status, and verify the HTTP health endpoint:
 
 ```bash
-docker build -t tour-booking-api .
-docker run --rm -p 3000:3000 -e PORT=3000 tour-booking-api
+docker build --tag tour-booking-api:local .
+docker run --detach --name tour-booking-api --publish 3000:3000 --env PORT=3000 tour-booking-api:local
+docker inspect --format='{{.State.Health.Status}}' tour-booking-api
+curl http://localhost:3000/health
 ```
 
-The container runs as the non-root `node` user. It exposes port `3000` and serves the health check at `http://localhost:3000/health`. To expose it on host port `3100`, keep the container port at `3000` and use `-p 3100:3000`.
+Wait for Docker to report `healthy`; the initial check runs after a five-second start period. The endpoint returns `{"status":"ok"}` with HTTP 200. The image runs as the non-root `node` user, exposes container port `3000`, and checks `/health` every 30 seconds. The sample bookings are in memory and reset when the container restarts.
+
+To stop and remove the named container after the walkthrough:
+
+```bash
+docker rm --force tour-booking-api
+```
+
+To use host port `3100`, change the publish option to `--publish 3100:3000`; keep `PORT=3000` inside the container and request `http://localhost:3100/health`. See the [deployment guide](docs/deployment.md) for the port mapping and health check details.
 
 ## Running Tests
 
