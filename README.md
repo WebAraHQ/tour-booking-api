@@ -93,6 +93,8 @@ curl "http://localhost:3000/api/departures?date=2026-12-28"
 
 Follow the [local API walkthrough](docs/local-walkthrough.md) to check health, list the seeded tours, and search for a departure.
 
+For a concise project description ready for a portfolio, see the [portfolio introduction draft](docs/portfolio-introduction.md).
+
 ## Sample data and deployment status
 
 The tours and departures in `src/seed.js` are fictional demo data, not live inventory or production prices. The API keeps tours, departures, and bookings in memory; it has no production database. Restarting the process reloads the sample catalog and removes demo bookings.
