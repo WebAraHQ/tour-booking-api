@@ -104,6 +104,8 @@ The tours and departures in `src/seed.js` are fictional demo data, not live inve
 - Local demo URL after starting the server: `http://localhost:3000`.
 - Production deployment URL: none.
 
+See the [hosting options and approval checklist](docs/hosting-options.md) before choosing a provider or deploying.
+
 The booking examples below use fictional customer details and are for local demonstration only.
 
 ## Run Locally
