@@ -54,30 +54,7 @@ curl -X POST http://localhost:3000/api/bookings \
   -d '{"departureId": 1, "customerName": "Demo Customer", "phone": "09000000000", "travelers": 2}'
 ```
 
-## Search departures by date
-
-Use an ISO date (`YYYY-MM-DD`). The endpoint returns matching upcoming departures with their tour details, price, remaining seats and sold-out status. Missing or invalid dates return `400`.
-
-```bash
-curl "http://localhost:3000/api/departures?date=2026-12-28"
-```
-
-```json
-[
-  {
-    "departureId": 5,
-    "tourId": "istanbul-4d",
-    "tourTitle": "Istanbul 4 Days",
-    "category": "international",
-    "date": "2026-12-28",
-    "price": 42000000,
-    "capacity": 30,
-    "bookedSeats": 0,
-    "seatsLeft": 30,
-    "soldOut": false
-  }
-]
-```
+Example response:
 
 ```json
 {
@@ -88,6 +65,24 @@ curl "http://localhost:3000/api/departures?date=2026-12-28"
   "status": "confirmed"
 }
 ```
+
+## Search departures by date
+
+Use an upcoming ISO date (`YYYY-MM-DD`) returned by `GET /api/tours/:id`. The endpoint returns matching departures with their tour details, price, remaining seats and sold-out status. Missing or invalid dates return `400`.
+
+First list an upcoming departure date for a tour:
+
+```bash
+curl http://localhost:3000/api/tours/north-weekend
+```
+
+Then copy one of the returned dates into the search request:
+
+```bash
+curl "http://localhost:3000/api/departures?date=YYYY-MM-DD"
+```
+
+The [local walkthrough](docs/local-walkthrough.md) shows a full example request and response.
 
 ## Local walkthrough
 
